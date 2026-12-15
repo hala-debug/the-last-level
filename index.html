@@ -15,16 +15,17 @@
  <div id="hud"><div id="bar"></div><span id="obj"></span><span id="tm">00:00</span></div>
  <div id="box" hidden><b id="nm"></b><p id="tx"></p><div id="op"></div><small id="hn"></small></div>
  <div id="title">
+  <canvas id="tbg" width="320" height="180"></canvas>
   <div class="stage">
    <img class="fig" src="assets/hala_full.png" alt="HALA">
    <div class="mid">
     <h1>THE LAST LEVEL</h1>
     <h2>رحلة إلى عالم ألعاب الفيديو</h2>
-    <p>الحركة: الأسهم أو WASD &nbsp;|&nbsp; التفاعل والمتابعة: E أو Space<br>الإجابة: 1 2 3 أو النقر &nbsp;|&nbsp; M كتم الصوت &nbsp;|&nbsp; F ملء الشاشة &nbsp;|&nbsp; P الشخصيات</p>
-    <div class="btns"><button id="go">ابدأ المغامرة ▶</button><button id="pf" type="button">الشخصيات</button></div>
+    <nav id="menu"><button id="go">ابدأ المغامرة</button><button id="pf" type="button">الشخصيات</button><button id="fs" type="button">ملء الشاشة</button></nav>
    </div>
    <img class="fig" src="assets/siham_full.png" alt="SIHAM">
   </div>
+  <p class="keys">الحركة: الأسهم أو WASD &nbsp;|&nbsp; التفاعل والمتابعة: E أو Space &nbsp;|&nbsp; الإجابة: 1 2 3 أو النقر &nbsp;|&nbsp; M كتم الصوت &nbsp;|&nbsp; P الشخصيات</p>
  </div>
 </div>
 <script src="characters.js"></script>
@@ -32,5 +33,6 @@
 <script src="art.js"></script>
 <script src="heroes.js"></script>
 <script src="dialogue.js"></script>
+<script src="screens.js"></script>
 </body>
 </html>
