@@ -91,3 +91,5 @@ body{display:flex;align-items:center;justify-content:center}
 .pn dd{margin:0;height:.6em;background:#000;border:1px solid #fff3;border-radius:99px;overflow:hidden}.pn dd b{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--gold))}
 @media (max-width:700px){.cards{grid-template-columns:1fr}.mem span{display:none}.fig{max-width:22%}.keys{display:none}}
 @media (prefers-reduced-motion:reduce){#c{transition:none}#pt.in,#tx.a,#pt[data-ex] #pi,.sp,#win{animation:none}}
+
+#fps{font:11px monospace;color:#9fffb0}#fps[hidden]{display:none}
