@@ -18,3 +18,7 @@ addEventListener('keydown',e=>{if(M[e.code])keys[M[e.code]]=1},true);
 addEventListener('keyup',e=>{if(M[e.code])keys[M[e.code]]=0},true);
 addEventListener('blur',stop);document.addEventListener('visibilitychange',stop);
 })();
+// عدّاد الإطارات: اضغطي F3 لإظهاره/إخفائه
+(()=>{let n=0,last=performance.now();const s=document.createElement('span');s.id='fps';s.hidden=true;$('hud').append(s);
+(function tick(){n++;const t=performance.now();if(t-last>=1000){s.textContent=n+' FPS';n=0;last=t}requestAnimationFrame(tick)})();
+addEventListener('keydown',e=>{if(e.key=='F3'){e.preventDefault();s.hidden=!s.hidden}})})();
