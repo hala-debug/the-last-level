@@ -123,12 +123,14 @@ function hero(x,y,p,t,mv,f){if(window.drawHeroSprite&&drawHeroSprite(x,y,p,t,mv)
  rd(g,x+4,y+9,5,8,2,'#222');rd(g,x+23,y+9,5,8,2,'#222');rr(g,x+5,y+11,3,4,p.c);rr(g,x+24,y+11,3,4,p.c)}
 
 // ---------- مؤثرات ----------
+const FS=(()=>{const o=document.createElement('canvas');o.width=o.height=18;const c=o.getContext('2d'),r=c.createRadialGradient(9,9,0,9,9,9);r.addColorStop(0,'rgba(255,240,150,1)');r.addColorStop(1,'rgba(255,240,150,0)');c.fillStyle=r;c.fillRect(0,0,18,18);return o})();
 const ps=[],ff=Array.from({length:16},()=>({x:rnd()*960,y:40+rnd()*440,p:rnd()*9,s:.2+rnd()*.4}));
 let prev=Z.map(()=>0),mv=0,face=1;
 const burst=z=>{for(let i=0;i<36;i++){const a=rnd()*PI2,v=1+rnd()*3;ps.push({x:z.x*T+16,y:z.y*T+10,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:40+rnd()*30,m:70,c:pick([z.c,'#fff','#ffe27a'])})}};
+const GL={};function glow(col,d){const k=col+d;if(!GL[k]){const o=document.createElement('canvas');o.width=o.height=100;const c=o.getContext('2d'),gr=c.createRadialGradient(50,50,2,50,50,d?46:30);gr.addColorStop(0,col+(d?'cc':'66'));gr.addColorStop(1,col+'00');c.fillStyle=gr;c.fillRect(0,0,100,100);GL[k]=o}return GL[k]}
 function crystal(z,t){const cx=z.x*T+16,by=z.y*T+10,cy=by+Math.sin(t+z.x)*3,d=z.d;
  sh(g,cx,by+18,15,5,.3);el(g,cx,by+20,16,6,'#8d8ba0');el(g,cx,by+18,14,5,'#b3b1c6');
- const gr=g.createRadialGradient(cx,cy,2,cx,cy,d?46:30);gr.addColorStop(0,z.c+(d?'cc':'66'));gr.addColorStop(1,z.c+'00');g.fillStyle=gr;g.fillRect(cx-50,cy-50,100,100);
+ g.drawImage(glow(z.c,d),cx-50,cy-50);
  const A=[cx,cy-17],B=[cx+11,cy-6],C=[cx+11,cy+6],D=[cx,cy+17],E=[cx-11,cy+6],F=[cx-11,cy-6];
  poly(g,[A,B,C,D,E,F],d?z.c:'#cfd8dc','#1b1030');poly(g,[A,B,C,D],'rgba(0,0,0,.22)');poly(g,[A,F,E,D],'rgba(255,255,255,.28)');
  poly(g,[A,B,[cx,cy-3],F],'rgba(255,255,255,.35)');g.fillStyle='#fff';g.fillRect(cx-6,cy-9,3,7);
@@ -158,7 +160,7 @@ loop=function(){const t=performance.now()/200;g.drawImage(world,0,0);
  const[a,b]=hist.length>14?hist[hist.length-14]:[px-12,py];
  [[b==py&&a==px?px-30:a,b,PAL[1]],[px,py,PAL[0]]].sort((u,v)=>u[1]-v[1]).forEach(h=>hero(h[0],h[1],h[2],t,mv,face));
  for(let i=ps.length-1;i>=0;i--){const p=ps[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.05;if(--p.l<=0){ps.splice(i,1);continue}g.globalAlpha=p.l/p.m;rr(g,p.x,p.y,3,3,p.c)}g.globalAlpha=1;
- ff.forEach(f=>{const x=f.x+Math.sin(t*f.s+f.p)*25,y=f.y+Math.cos(t*f.s*1.3+f.p)*18,al=.35+.35*Math.sin(t*1.5+f.p),r=g.createRadialGradient(x,y,0,x,y,9);r.addColorStop(0,'rgba(255,240,150,'+al+')');r.addColorStop(1,'rgba(255,240,150,0)');g.fillStyle=r;g.fillRect(x-9,y-9,18,18)});
+ ff.forEach(f=>{const x=f.x+Math.sin(t*f.s+f.p)*25,y=f.y+Math.cos(t*f.s*1.3+f.p)*18;g.globalAlpha=.35+.35*Math.sin(t*1.5+f.p);g.drawImage(FS,x-9,y-9)});g.globalAlpha=1;
  if(started&&!sc){const o=near();if(o&&!(o.z&&o.z.d)){rd(g,px-62,py-40,156,24,6,'rgba(0,0,0,.8)','#ffcf4a');g.font='bold 14px Tahoma';g.textAlign='center';g.fillStyle='#ffcf4a';g.fillText('اضغط E للتفاعل',px+16,py-23)}}
  if(started&&!fin){const s=(Date.now()-t0)/1000|0;$('tm').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
  requestAnimationFrame(loop)};
