@@ -1,53 +1,36 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>THE LAST LEVEL</title>
-
-    <link rel="icon" href="assets/icon.svg">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE LAST LEVEL</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <div id="wrap">
-        <canvas id="c" width="960" height="512"></canvas>
-
-        <div id="hud">
-            <div id="bar"></div>
-            <span id="obj"></span>
-            <span id="tm">00:00</span>
-        </div>
-
-        <div id="box" hidden>
-            <b id="nm"></b>
-            <p id="tx"></p>
-            <div id="op"></div>
-            <small id="hn"></small>
-        </div>
-
-        <div id="title">
-            <h1>THE LAST LEVEL</h1>
-            <h2>رحلة إلى عالم ألعاب الفيديو</h2>
-
-            <p>
-                الحركة: الأسهم أو WASD
-                &nbsp;|&nbsp;
-                التفاعل والمتابعة: E أو Space
-                <br>
-                الإجابة: 1 2 3 أو النقر
-                &nbsp;|&nbsp;
-                M كتم الصوت
-                &nbsp;|&nbsp;
-                F ملء الشاشة
-            </p>
-
-            <button id="go">ابدأ المغامرة ▶</button>
-        </div>
-    </div>
-
-    <script src="game.js"></script>
-    <script src="art.js"></script>
+<div id="wrap">
+ <canvas id="c" width="960" height="512"></canvas>
+ <div id="hud"><div id="bar"></div><span id="obj"></span><span id="tm">00:00</span></div>
+ <div id="box" hidden><b id="nm"></b><p id="tx"></p><div id="op"></div><small id="hn"></small></div>
+ <div id="title">
+  <div class="stage">
+   <img class="fig" src="assets/hala_full.png" alt="HALA">
+   <div class="mid">
+    <h1>THE LAST LEVEL</h1>
+    <h2>رحلة إلى عالم ألعاب الفيديو</h2>
+    <p>الحركة: الأسهم أو WASD &nbsp;|&nbsp; التفاعل والمتابعة: E أو Space<br>الإجابة: 1 2 3 أو النقر &nbsp;|&nbsp; M كتم الصوت &nbsp;|&nbsp; F ملء الشاشة &nbsp;|&nbsp; P الشخصيات</p>
+    <div class="btns"><button id="go">ابدأ المغامرة ▶</button><button id="pf" type="button">الشخصيات</button></div>
+   </div>
+   <img class="fig" src="assets/siham_full.png" alt="SIHAM">
+  </div>
+ </div>
+</div>
+<script src="characters.js"></script>
+<script src="game.js"></script>
+<script src="art.js"></script>
+<script src="heroes.js"></script>
+<script src="dialogue.js"></script>
 </body>
 </html>
