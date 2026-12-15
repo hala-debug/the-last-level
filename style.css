@@ -93,3 +93,15 @@ body{display:flex;align-items:center;justify-content:center}
 @media (prefers-reduced-motion:reduce){#c{transition:none}#pt.in,#tx.a,#pt[data-ex] #pi,.sp,#win{animation:none}}
 
 #fps{font:11px monospace;color:#9fffb0}#fps[hidden]{display:none}
+/* الهاتف */
+#touch{display:none}
+body.touch #touch{display:block}
+#box:not([hidden])~#touch{display:none!important}
+body.touch #wrap{touch-action:none;user-select:none;-webkit-user-select:none}
+#pad{position:absolute;left:3%;bottom:7%;width:clamp(90px,17%,150px);aspect-ratio:1;border-radius:50%;background:#14122b99;border:3px solid #ffcf4a99;touch-action:none}
+#knob{position:absolute;left:31%;top:31%;width:38%;aspect-ratio:1;border-radius:50%;background:#ffcf4acc;border:2px solid #000;pointer-events:none}
+#act{position:absolute;right:4%;bottom:9%;width:clamp(70px,13%,110px);aspect-ratio:1;border-radius:50%;font:700 clamp(13px,2.2vw,20px) var(--ui);color:var(--ink);background:#ffcf4acc;border:3px solid #000;touch-action:none}
+#act:active{background:#fff}
+#rot{display:none;position:fixed;inset:0;z-index:99;place-items:center;text-align:center;background:var(--ink);color:var(--paper);font-size:22px}
+@media (pointer:coarse) and (orientation:portrait){#rot{display:grid}}
+@media (pointer:coarse){.keys{display:none}}
