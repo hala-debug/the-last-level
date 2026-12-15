@@ -110,7 +110,8 @@ const hit=(x,y)=>{const a=x+9,b=y+20,c=x+23,d=y+31;
  return SO.some(r=>a<r.x+r.w&&c>r.x&&b<r.y+r.h&&d>r.y)};
 
 // ---------- الشخصيات ----------
-function hero(x,y,p,t,mv,f){const sw=mv?Math.sin(t*3):0,up=mv?Math.abs(Math.sin(t*3))*2:Math.sin(t*.8)*.7;sh(g,x+16,y+31,10,3,.3);y-=up;
+function hero(x,y,p,t,mv,f){if(window.drawHeroSprite&&drawHeroSprite(x,y,p,t,mv))return;
+ const sw=mv?Math.sin(t*3):0,up=mv?Math.abs(Math.sin(t*3))*2:Math.sin(t*.8)*.7;sh(g,x+16,y+31,10,3,.3);y-=up;
  rr(g,x+10+(sw>0?0:1),y+25,5,6,'#2d3a6b');rr(g,x+17-(sw>0?1:0),y+25,5,6,'#2d3a6b');
  rr(g,x+9+(sw>0?0:1),y+29-(sw>0?0:1),7,3,'#3a2415');rr(g,x+17-(sw>0?1:0),y+29-(sw>0?1:0),7,3,'#3a2415');
  rd(g,x+9,y+17,14,10,3,p.c);rr(g,x+9,y+17,14,2,'rgba(255,255,255,.35)');rr(g,x+15,y+19,2,7,'rgba(0,0,0,.18)');
