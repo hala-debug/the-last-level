@@ -10,3 +10,11 @@ window.drawHeroSprite=(x,y,p,t,mv)=>{
  g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(x+16,y+31,11,3.5,0,0,Math.PI*2);g.fill();
  g.imageSmoothingEnabled=false;g.drawImage(im,f*64,D*64,64,64,x-8,y-14.5-up,48,48);return true};
 })();
+// ---- ضمان توقف الحركة فور رفع اليد عن المفاتيح (يعمل أيضاً مع لوحة المفاتيح العربية) ----
+(()=>{
+const M={ArrowUp:'arrowup',ArrowDown:'arrowdown',ArrowLeft:'arrowleft',ArrowRight:'arrowright',KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d'};
+const stop=()=>{for(const k in keys)keys[k]=0};
+addEventListener('keydown',e=>{if(M[e.code])keys[M[e.code]]=1},true);
+addEventListener('keyup',e=>{if(M[e.code])keys[M[e.code]]=0},true);
+addEventListener('blur',stop);document.addEventListener('visibilitychange',stop);
+})();
